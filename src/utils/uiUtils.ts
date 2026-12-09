@@ -62,15 +62,17 @@ export async function showTroubleshootingDialog(errorMessage: string): Promise<v
     }
 }
 
-export async function selectProjectIfNecessary(): Promise< MavenProject | undefined> {
-    if (MavenProjectManager.projects === undefined || MavenProjectManager.projects.length === 0) {
+export async function selectProjectIfNecessary(): Promise<MavenProject | undefined> {
+    // Use the same discovery as the Maven Explorer to honor current folder exclusions.
+    const projects = await MavenProjectManager.loadProjects();
+    if (projects.length === 0) {
         return undefined;
     }
-    if (MavenProjectManager.projects.length === 1) {
-        return MavenProjectManager.projects[0];
+    if (projects.length === 1) {
+        return projects[0];
     }
     return await window.showQuickPick(
-        MavenProjectManager.projects.map(item => ({
+        projects.map(item => ({
             value: item,
             label: `$(primitive-dot) ${item.name}`,
             description: undefined,
