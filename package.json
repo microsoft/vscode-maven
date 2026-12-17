@@ -865,7 +865,7 @@
     "jszip": "^3.10.1",
     "lodash": "^4.18.1",
     "md5": "^2.2.1",
-    "semver": "^7.6.3",
+    "semver": "^7.8.6",
     "vscode-extension-telemetry-wrapper": "^0.15.2",
     "vscode-languageclient": "^7.0.0",
     "vscode-languageserver-protocol": "^3.17.5",
