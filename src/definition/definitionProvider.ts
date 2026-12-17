@@ -84,7 +84,7 @@ function getParentDefinitionLinkFromRelativePath(parentNode: Element, document: 
 function getDependencyDefinitionLink(dependencyOrPluginNode: Element, document: vscode.TextDocument, position: vscode.Position) {
   const selectionRange: vscode.Range = new vscode.Range(
     dependencyOrPluginNode.startIndex !== null ? document.positionAt(dependencyOrPluginNode.startIndex) : position,
-    dependencyOrPluginNode.endIndex !== null ? document.positionAt(dependencyOrPluginNode.endIndex) : position,
+    dependencyOrPluginNode.endIndex !== null ? document.positionAt(dependencyOrPluginNode.endIndex + 1) : position,
   );
 
   const siblingNodes: Node[] = dependencyOrPluginNode.children ?? [];
