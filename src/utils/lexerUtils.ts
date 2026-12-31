@@ -1,6 +1,6 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT license.
-import { Document, isTag, Node, NodeWithChildren, Element, isText } from "domhandler";
+import { Document, hasChildren, isTag, Node, NodeWithChildren, Element, isText } from "domhandler";
 import * as hp from "htmlparser2";
 
 export type ElementNode = Node;
@@ -152,8 +152,8 @@ function dfs(node: Node, pred: (arg: Node) => boolean, result: Node[], includeAl
             return;
         }
     }
-    if (node instanceof NodeWithChildren) {
-        for (const child of (node as NodeWithChildren).children) {
+    if (hasChildren(node)) {
+        for (const child of node.children) {
             dfs(child, pred, result, includeAll);
         }
     }
